@@ -24,7 +24,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "rbac_management" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-rbac-management.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-rbac-management.git?ref=v2.0.0"
 
   # required inputs
   group_owners        = []
@@ -191,7 +191,7 @@ Emergency access accounts for critical situations:
 ### Basic Implementation
 ```hcl
 module "rbac" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-rbac-management.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-rbac-management.git?ref=v2.0.0"
   
   organization_prefix = "mycompany"
   environments       = ["dev", "test", "prod"]
@@ -322,7 +322,7 @@ module "config" {
 3. **Deploy RBAC System**
 ```hcl
 module "rbac" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-rbac-management.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-rbac-management.git?ref=v2.0.0"
   
   organization_prefix = "yourorg"
   environments       = ["dev", "test", "prod"]
@@ -420,17 +420,17 @@ This RBAC system is part of the AIRCLOUD Azure Infrastructure Platform.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
 | <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | ~> 3.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azuread"></a> [azuread](#provider\_azuread) | 3.10.0 |
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azuread"></a> [azuread](#provider\_azuread) | ~> 3.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -439,7 +439,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azuread_app_role_assignment.service_principal_owners](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/app_role_assignment) | resource |
 | [azuread_application.service_principals](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application) | resource |
 | [azuread_application_password.service_principal_passwords](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_password) | resource |
@@ -465,7 +465,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_admin_user_settings"></a> [admin\_user\_settings](#input\_admin\_user\_settings) | Specific settings for admin users | <pre>object({<br/>    max_role_assignments      = optional(number, 50)<br/>    allowed_resource_types    = optional(list(string), ["*"])<br/>    require_approval_for_prod = optional(bool, false)<br/>    default_access_duration   = optional(string, "permanent")<br/>    can_manage_rbac           = optional(bool, true)<br/>    emergency_access_enabled  = optional(bool, true)<br/>  })</pre> | `{}` | no |
 | <a name="input_audit_log_retention_days"></a> [audit\_log\_retention\_days](#input\_audit\_log\_retention\_days) | Number of days to retain RBAC change audit logs | `number` | `365` | no |
 | <a name="input_break_glass_accounts"></a> [break\_glass\_accounts](#input\_break\_glass\_accounts) | Break glass accounts that get emergency access in production | <pre>map(object({<br/>    object_id    = string<br/>    display_name = string<br/>    roles        = list(string)<br/>    environments = list(string) # Which environments this applies to<br/>  }))</pre> | `{}` | no |
@@ -509,7 +509,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_environment_groups"></a> [environment\_groups](#output\_environment\_groups) | Environment groups information |
 | <a name="output_group_hierarchy"></a> [group\_hierarchy](#output\_group\_hierarchy) | Complete group hierarchy structure |
 | <a name="output_group_membership_commands"></a> [group\_membership\_commands](#output\_group\_membership\_commands) | PowerShell commands to add users to groups |

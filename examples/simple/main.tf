@@ -2,7 +2,6 @@
 module "example" {
   source = "../.."
 
-  # Add basic required variables here
-  # name = "example"
-  # location = "East US"
+  organization_prefix = "example"
+  group_owners        = ["00000000-0000-0000-0000-000000000000"]
 }
